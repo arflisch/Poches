@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Text and page styles of the screens drawn with Helix: the system font, as Helix controls use, and Helix colours,
+    which follow light / dark. An explicit style replaces the implicit Label style of Styles.xaml,
+    so labels of these screens all take one of these.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Style x:Key="Hx.Page" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Helix.Background}" />
+    </Style>
+
+    <Style x:Key="Hx.LargeTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.Text}" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="Hx.PageTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.Text}" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+    </Style>
+
+    <Style x:Key="Hx.Section" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.Text}" />
+        <Setter Property="FontSize" Value="19" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="Hx.Strong" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.Text}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="Hx.Body" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.Text}" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <Style x:Key="Hx.Muted" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.TextMuted}" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <Style x:Key="Hx.Caption" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.TextMuted}" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <!-- Small capitals above a block ("THIS WEEK", column headers) -->
+    <Style x:Key="Hx.Overline" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.TextSubtle}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CharacterSpacing" Value="0.6" />
+    </Style>
+
+    <!-- A square button with one of Poches' own icons (Helix has no API for custom icons) -->
+    <Style x:Key="Hx.IconButton" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Helix.Surface}" />
+        <Setter Property="Stroke" Value="{DynamicResource Helix.Border}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="WidthRequest" Value="42" />
+        <Setter Property="HeightRequest" Value="42" />
+        <Setter Property="Padding" Value="10" />
+    </Style>
+
+    <!--
+        A card drawn like HelixCard (outlined, light shadow) for the cards whose border changes with triggers: HelixCard
+        sets its own stroke, which a trigger would fight.
+    -->
+    <Style x:Key="Hx.Card" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Helix.Surface}" />
+        <Setter Property="Stroke" Value="{DynamicResource Helix.Border}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 11" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <!-- Rows of a list card (settings): a tinted icon, a title and a value or a switch -->
+    <Style x:Key="Hx.Row" TargetType="Grid">
+        <Setter Property="ColumnDefinitions" Value="36,*,Auto" />
+        <Setter Property="ColumnSpacing" Value="14" />
+        <Setter Property="Padding" Value="0,12" />
+        <Setter Property="MinimumHeightRequest" Value="56" />
+    </Style>
+    <Style x:Key="Hx.RowIcon" TargetType="Border">
+        <Setter Property="HeightRequest" Value="36" />
+        <Setter Property="WidthRequest" Value="36" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 9" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+    <Style x:Key="Hx.RowTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.Text}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style x:Key="Hx.Divider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Margin" Value="50,0,0,0" />
+        <Setter Property="Color" Value="{DynamicResource Helix.Border}" />
+    </Style>
+
+    <!-- A small number field in a row (amounts) -->
+    <Style x:Key="Hx.Field" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Helix.Background}" />
+        <Setter Property="Stroke" Value="{DynamicResource Helix.Border}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="HeightRequest" Value="40" />
+        <Setter Property="Padding" Value="4,0" />
+    </Style>
+
+    <!--
+        A text box drawn like HelixTextField, for the fields that keep spell check and predictions off (names,
+        symbols), which HelixTextField does not offer. Hx.FieldLabel above it matches HelixTextField's label.
+    -->
+    <Style x:Key="Hx.FieldLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.Text}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style x:Key="Hx.TextBox" TargetType="Border">
+        <!-- As HelixTextField: its text starts 20 from the edge (12 of padding, 8 for its hidden icon column) -->
+        <Setter Property="Padding" Value="20,0,12,0" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Helix.Surface}" />
+        <Setter Property="HeightRequest" Value="{DynamicResource Helix.ControlHeight}" />
+        <Setter Property="Stroke" Value="{DynamicResource Helix.BorderStrong}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="StrokeThickness" Value="1" />
+    </Style>
+    <!-- Set on a helix:HelixEntry, which Helix draws without the native border -->
+    <Style x:Key="Hx.TextBoxEntry" TargetType="Entry">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="FontSize" Value="{DynamicResource Helix.FontSize}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="IsSpellCheckEnabled" Value="False" />
+        <Setter Property="IsTextPredictionEnabled" Value="False" />
+        <Setter Property="Keyboard" Value="Text" />
+        <Setter Property="PlaceholderColor" Value="{DynamicResource Helix.TextSubtle}" />
+        <Setter Property="TextColor" Value="{DynamicResource Helix.Text}" />
+    </Style>
+
+    <!-- Text on the accent gradient of a hero card -->
+    <Style x:Key="Hx.OnHero" TargetType="Label">
+        <Setter Property="FontFamily" Value="" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+</ResourceDictionary>

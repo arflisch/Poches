@@ -3,6 +3,7 @@
     x:Class="Poches.Views.Components.AppearancePicker"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:helix="https://helix-ui.dev/maui"
     xmlns:c="clr-namespace:Poches.Controls"
     xmlns:l="clr-namespace:Poches.Localization"
     xmlns:vm="clr-namespace:Poches.ViewModels"
@@ -10,8 +11,8 @@
     Spacing="22">
 
     <VerticalStackLayout Spacing="8">
-        <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Edit_Icon}" />
-        <Border Padding="8,10" Style="{StaticResource Card}">
+        <Label Style="{StaticResource Hx.Overline}" Text="{l:Tr Edit_Icon}" />
+        <helix:HelixCard Padding="8,10" IsElevated="True">
             <Grid
                 BindableLayout.ItemsSource="{Binding IconOptions}"
                 ColumnDefinitions="*,*,*,*,*,*"
@@ -41,12 +42,12 @@
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </Grid>
-        </Border>
+        </helix:HelixCard>
     </VerticalStackLayout>
 
     <VerticalStackLayout Spacing="8">
-        <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Edit_Color}" />
-        <Border Padding="8,12" Style="{StaticResource Card}">
+        <Label Style="{StaticResource Hx.Overline}" Text="{l:Tr Edit_Color}" />
+        <helix:HelixCard Padding="8,12" IsElevated="True">
             <Grid
                 BindableLayout.ItemsSource="{Binding ColorOptions}"
                 ColumnDefinitions="*,*,*,*,*,*"
@@ -82,6 +83,6 @@
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </Grid>
-        </Border>
+        </helix:HelixCard>
     </VerticalStackLayout>
 </VerticalStackLayout>

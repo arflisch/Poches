@@ -1,3 +1,4 @@
+using Helix.Maui;
 using Microsoft.Maui.Controls.Shapes;
 using iOSPage = Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page;
 using PresentationStyle = Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.UIModalPresentationStyle;
@@ -25,7 +26,6 @@ public static class Sheet
         // window instead and draw the sheet ourselves: a centred card on a dimmed background.
         page.SetValue(iOSPage.ModalPresentationStyleProperty, PresentationStyle.OverFullScreen);
 
-        var resources = Application.Current!.Resources;
         var card = new Border
         {
             Content = page.Content,
@@ -35,7 +35,7 @@ public static class Sheet
             StrokeThickness = 1,
             StrokeShape = new RoundRectangle { CornerRadius = 20 },
         };
-        card.SetAppThemeColor(VisualElement.BackgroundColorProperty, (Color)resources["PageLight"], (Color)resources["PageDark"]);
+        card.SetDynamicResource(VisualElement.BackgroundColorProperty, HelixKeys.Background);
         // In dark mode the card would melt into the dimmed window behind it.
         card.SetAppTheme<Brush>(Border.StrokeProperty, Brush.Transparent, new SolidColorBrush(Color.FromRgba(255, 255, 255, 0.14)));
 

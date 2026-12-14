@@ -7,24 +7,24 @@
     xmlns:l="clr-namespace:Poches.Localization"
     xmlns:vm="clr-namespace:Poches.ViewModels"
     x:DataType="vm:IBreakdown"
-    Style="{StaticResource Card}">
+    Padding="18"
+    Style="{StaticResource Hx.Card}">
     <VerticalStackLayout Spacing="16">
-        <Label Style="{StaticResource SectionTitle}" Text="{l:Tr Main_Distribution}" />
+        <Label Style="{StaticResource Hx.Section}" Text="{l:Tr Main_Distribution}" />
         <Grid ColumnDefinitions="140,*" ColumnSpacing="18">
             <Grid HeightRequest="140" WidthRequest="140">
                 <c:DonutChartView
                     Slices="{Binding ChartSlices}"
                     Thickness="18"
-                    TrackColor="{AppThemeBinding Light={StaticResource SurfaceMutedLight}, Dark={StaticResource SurfaceMutedDark}}" />
+                    TrackColor="{DynamicResource Helix.Background}" />
                 <VerticalStackLayout HorizontalOptions="Center" Spacing="-4" VerticalOptions="Center">
-                    <Label
-                        FontFamily="OpenSansSemibold"
+                    <Label FontAttributes="Bold"
                         FontSize="28"
                         HorizontalTextAlignment="Center"
                         Text="{Binding ChartCenterValue}" />
                     <Label
                         HorizontalTextAlignment="Center"
-                        Style="{StaticResource Caption}"
+                        Style="{StaticResource Hx.Caption}"
                         Text="{Binding ChartCenterLabel}" />
                 </VerticalStackLayout>
             </Grid>
@@ -46,9 +46,8 @@
                                 FontSize="13.5"
                                 LineBreakMode="TailTruncation"
                                 Text="{Binding Name}" />
-                            <Label
+                            <Label FontAttributes="Bold"
                                 Grid.Column="2"
-                                FontFamily="OpenSansSemibold"
                                 FontSize="13.5"
                                 Text="{Binding Percent}" />
                         </Grid>

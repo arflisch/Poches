@@ -102,7 +102,7 @@ public sealed partial class MovementViewModel : ObservableObject, IQueryAttribut
     private string _confirmText = string.Empty;
 
     [ObservableProperty]
-    private Brush _accentBrush = Palette.HeroBrush(DefaultAccent);
+    private Color _accentColor = DefaultAccent;
 
     [ObservableProperty]
     private string _errorMessage = string.Empty;
@@ -145,7 +145,7 @@ public sealed partial class MovementViewModel : ObservableObject, IQueryAttribut
         Source = choice;
         foreach (var pocket in _pockets)
             pocket.IsSelected = pocket == choice;
-        AccentBrush = Palette.HeroBrush(choice?.Color ?? DefaultAccent);
+        AccentColor = choice?.Color ?? DefaultAccent;
         RefreshTargets();
     }
 

@@ -3,6 +3,7 @@
     x:Class="Poches.Views.InvestmentPlanPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:helix="https://helix-ui.dev/maui"
     xmlns:c="clr-namespace:Poches.Controls"
     xmlns:l="clr-namespace:Poches.Localization"
     xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
@@ -11,161 +12,140 @@
     ios:Page.ModalPresentationStyle="FormSheet"
     Shell.NavBarIsVisible="False"
     SafeAreaEdges="All"
-    Shell.PresentationMode="ModalAnimated">
+    Shell.PresentationMode="ModalAnimated"
+    Style="{StaticResource Hx.Page}">
 
-    <Grid RowDefinitions="Auto,*,Auto">
-        <Grid Padding="20,18,20,6" ColumnDefinitions="90,*,90">
-            <Label c:Touch.Command="{Binding CancelCommand}" Style="{StaticResource LinkLabel}" Text="{l:Tr Common_Cancel}" />
-            <Label Grid.Column="1" Style="{StaticResource PageTitle}" Text="{l:Tr Inv_PlanTitle}" />
-        </Grid>
+    <c:HelixScreen>
+        <Grid RowDefinitions="Auto,*,Auto">
+            <Grid Padding="12,10,12,2" ColumnDefinitions="*,Auto,*">
+                <helix:HelixButton
+                    Command="{Binding CancelCommand}"
+                    Text="{l:Tr Common_Cancel}"
+                    Variant="Ghost" />
+                <Label Grid.Column="1" Style="{StaticResource Hx.PageTitle}" Text="{l:Tr Inv_PlanTitle}" />
+            </Grid>
 
-        <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="20,14,20,24" Spacing="22">
-                <Grid ColumnDefinitions="2*,*" ColumnSpacing="12">
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="20,14,20,24" Spacing="22">
+                    <Grid ColumnDefinitions="2*,*" ColumnSpacing="12">
+                        <helix:HelixTextField
+                            Label="{l:Tr Inv_Monthly}"
+                            Keyboard="Numeric"
+                            Placeholder="300"
+                            Text="{Binding MonthlyText}"
+                            Unit="{Binding Currency}" />
+                        <helix:HelixTextField
+                            Grid.Column="1"
+                            Label="{l:Tr Inv_MonthlyDay}"
+                            Keyboard="Numeric"
+                            MaxLength="2"
+                            Placeholder="5"
+                            Text="{Binding DayText}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <helix:HelixTextField
+                            Label="{l:Tr Inv_Goal}"
+                            Keyboard="Numeric"
+                            Placeholder="100000"
+                            Text="{Binding GoalText}"
+                            Unit="{Binding Currency}" />
+                        <helix:HelixDatePicker
+                            Grid.Column="1"
+                            Label="{l:Tr Inv_GoalDate}"
+                            SelectedDate="{Binding GoalDate}"
+                            Format="MMM yyyy"
+                            Minimum="{Binding MinimumGoalDate}" />
+                    </Grid>
+
                     <VerticalStackLayout Spacing="8">
-                        <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_Monthly}" />
-                        <Border Style="{StaticResource InputField}">
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Entry Keyboard="Numeric" Placeholder="300" Text="{Binding MonthlyText}" />
-                                <Label Grid.Column="1" Style="{StaticResource Secondary}" Text="{Binding Currency}" VerticalOptions="Center" />
-                            </Grid>
-                        </Border>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Grid.Column="1" Spacing="8">
-                        <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_MonthlyDay}" />
-                        <Border Style="{StaticResource InputField}">
-                            <Entry Keyboard="Numeric" MaxLength="2" Placeholder="5" Text="{Binding DayText}" />
-                        </Border>
-                    </VerticalStackLayout>
-                </Grid>
-
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                    <VerticalStackLayout Spacing="8">
-                        <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_Goal}" />
-                        <Border Style="{StaticResource InputField}">
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Entry Keyboard="Numeric" Placeholder="100000" Text="{Binding GoalText}" />
-                                <Label Grid.Column="1" Style="{StaticResource Secondary}" Text="{Binding Currency}" VerticalOptions="Center" />
-                            </Grid>
-                        </Border>
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Grid.Column="1" Spacing="8">
-                        <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_GoalDate}" />
-                        <Border Style="{StaticResource InputField}">
-                            <DatePicker Date="{Binding GoalDate}" Format="MMM yyyy" MinimumDate="{Binding MinimumGoalDate}" />
-                        </Border>
-                    </VerticalStackLayout>
-                </Grid>
-
-                <VerticalStackLayout Spacing="8">
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                        <VerticalStackLayout Spacing="8">
-                            <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_ExpectedReturn}" />
-                            <Border Style="{StaticResource InputField}">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Entry Keyboard="Numeric" Placeholder="5" Text="{Binding ReturnText}" />
-                                    <Label Grid.Column="1" Style="{StaticResource Secondary}" Text="%" VerticalOptions="Center" />
-                                </Grid>
-                            </Border>
-                        </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1" Spacing="8">
-                            <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_Volatility}" />
-                            <Border Style="{StaticResource InputField}">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Entry Keyboard="Numeric" Placeholder="15" Text="{Binding VolatilityText}" />
-                                    <Label Grid.Column="1" Style="{StaticResource Secondary}" Text="%" VerticalOptions="Center" />
-                                </Grid>
-                            </Border>
-                        </VerticalStackLayout>
-                    </Grid>
-                    <Label Margin="4,0,0,0" Style="{StaticResource Caption}" Text="{l:Tr Inv_AssumptionsHint}" />
-                </VerticalStackLayout>
-
-                <VerticalStackLayout IsVisible="{Binding IsBelgian}" Spacing="8">
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                        <VerticalStackLayout Spacing="8">
-                            <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_CapitalGainsRate}" />
-                            <Border Style="{StaticResource InputField}">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Entry Keyboard="Numeric" Placeholder="10" Text="{Binding TaxRateText}" />
-                                    <Label Grid.Column="1" Style="{StaticResource Secondary}" Text="%" VerticalOptions="Center" />
-                                </Grid>
-                            </Border>
-                        </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1" Spacing="8">
-                            <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_Exemption}" />
-                            <Border Style="{StaticResource InputField}">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Entry Keyboard="Numeric" Placeholder="10000" Text="{Binding ExemptionText}" />
-                                    <Label Grid.Column="1" Style="{StaticResource Secondary}" Text="{Binding Currency}" VerticalOptions="Center" />
-                                </Grid>
-                            </Border>
-                        </VerticalStackLayout>
-                    </Grid>
-                    <Label Margin="4,0,0,0" Style="{StaticResource Caption}" Text="{l:Tr Inv_TaxSettingsHint}" />
-                </VerticalStackLayout>
-
-                <!-- US taxes -->
-                <VerticalStackLayout IsVisible="{Binding IsUs}" Spacing="8">
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                        <VerticalStackLayout Spacing="8">
-                            <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_UsShortTerm}" />
-                            <Border Style="{StaticResource InputField}">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Entry Keyboard="Numeric" Placeholder="22" Text="{Binding ShortTermText}" />
-                                    <Label Grid.Column="1" Style="{StaticResource Secondary}" Text="%" VerticalOptions="Center" />
-                                </Grid>
-                            </Border>
-                        </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1" Spacing="8">
-                            <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_UsLongTerm}" />
-                            <Border Style="{StaticResource InputField}">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Entry Keyboard="Numeric" Placeholder="15" Text="{Binding LongTermText}" />
-                                    <Label Grid.Column="1" Style="{StaticResource Secondary}" Text="%" VerticalOptions="Center" />
-                                </Grid>
-                            </Border>
-                        </VerticalStackLayout>
-                    </Grid>
-                    <Label Margin="4,0,0,0" Style="{StaticResource Caption}" Text="{l:Tr Inv_UsRatesHint}" />
-                    <Grid Margin="0,14,0,0" ColumnDefinitions="*,*" ColumnSpacing="12">
-                        <VerticalStackLayout Spacing="8">
-                            <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_UsStateRate}" />
-                            <Border Style="{StaticResource InputField}">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Entry Keyboard="Numeric" Placeholder="0" Text="{Binding StateRateText}" />
-                                    <Label Grid.Column="1" Style="{StaticResource Secondary}" Text="%" VerticalOptions="Center" />
-                                </Grid>
-                            </Border>
-                        </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1" Spacing="8">
-                            <Label Style="{StaticResource FieldLabel}" Text="{l:Tr Inv_UsLossLimit}" />
-                            <Border Style="{StaticResource InputField}">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Entry Keyboard="Numeric" Placeholder="3000" Text="{Binding LossLimitText}" />
-                                    <Label Grid.Column="1" Style="{StaticResource Secondary}" Text="{Binding Currency}" VerticalOptions="Center" />
-                                </Grid>
-                            </Border>
-                        </VerticalStackLayout>
-                    </Grid>
-                    <Border Margin="0,14,0,0" Padding="16,0" Style="{StaticResource Card}">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="60">
-                            <VerticalStackLayout Padding="0,10" Spacing="0" VerticalOptions="Center">
-                                <Label Style="{StaticResource Strong}" Text="{l:Tr Inv_UsNiit}" />
-                                <Label Style="{StaticResource Caption}" Text="{l:Tr Inv_UsNiitHint}" />
-                            </VerticalStackLayout>
-                            <Switch Grid.Column="1" IsToggled="{Binding Niit}" OnColor="{StaticResource InvestmentsAccent}" VerticalOptions="Center" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <helix:HelixTextField
+                                Label="{l:Tr Inv_ExpectedReturn}"
+                                Keyboard="Numeric"
+                                Placeholder="5"
+                                Text="{Binding ReturnText}"
+                                Unit="%" />
+                            <helix:HelixTextField
+                                Grid.Column="1"
+                                Label="{l:Tr Inv_Volatility}"
+                                Keyboard="Numeric"
+                                Placeholder="15"
+                                Text="{Binding VolatilityText}"
+                                Unit="%" />
                         </Grid>
-                    </Border>
-                </VerticalStackLayout>
-            </VerticalStackLayout>
-        </ScrollView>
+                        <Label Margin="4,0,0,0" Style="{StaticResource Hx.Caption}" Text="{l:Tr Inv_AssumptionsHint}" />
+                    </VerticalStackLayout>
 
-        <VerticalStackLayout Grid.Row="2" Padding="20,8,20,16" Spacing="10">
-            <Label IsVisible="{Binding HasError}" Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMessage}" />
-            <Border Background="{StaticResource InvestmentsAccentGradient}" c:Touch.Command="{Binding SaveCommand}" Style="{StaticResource PrimaryButton}">
-                <Label Style="{StaticResource PrimaryButtonText}" Text="{l:Tr Common_Save}" />
-            </Border>
-        </VerticalStackLayout>
-    </Grid>
+                    <VerticalStackLayout IsVisible="{Binding IsBelgian}" Spacing="8">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <helix:HelixTextField
+                                Label="{l:Tr Inv_CapitalGainsRate}"
+                                Keyboard="Numeric"
+                                Placeholder="10"
+                                Text="{Binding TaxRateText}"
+                                Unit="%" />
+                            <helix:HelixTextField
+                                Grid.Column="1"
+                                Label="{l:Tr Inv_Exemption}"
+                                Keyboard="Numeric"
+                                Placeholder="10000"
+                                Text="{Binding ExemptionText}"
+                                Unit="{Binding Currency}" />
+                        </Grid>
+                        <Label Margin="4,0,0,0" Style="{StaticResource Hx.Caption}" Text="{l:Tr Inv_TaxSettingsHint}" />
+                    </VerticalStackLayout>
+
+                    <!-- US taxes -->
+                    <VerticalStackLayout IsVisible="{Binding IsUs}" Spacing="8">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <helix:HelixTextField
+                                Label="{l:Tr Inv_UsShortTerm}"
+                                Keyboard="Numeric"
+                                Placeholder="22"
+                                Text="{Binding ShortTermText}"
+                                Unit="%" />
+                            <helix:HelixTextField
+                                Grid.Column="1"
+                                Label="{l:Tr Inv_UsLongTerm}"
+                                Keyboard="Numeric"
+                                Placeholder="15"
+                                Text="{Binding LongTermText}"
+                                Unit="%" />
+                        </Grid>
+                        <Label Margin="4,0,0,0" Style="{StaticResource Hx.Caption}" Text="{l:Tr Inv_UsRatesHint}" />
+                        <Grid Margin="0,14,0,0" ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <helix:HelixTextField
+                                Label="{l:Tr Inv_UsStateRate}"
+                                Keyboard="Numeric"
+                                Placeholder="0"
+                                Text="{Binding StateRateText}"
+                                Unit="%" />
+                            <helix:HelixTextField
+                                Grid.Column="1"
+                                Label="{l:Tr Inv_UsLossLimit}"
+                                Keyboard="Numeric"
+                                Placeholder="3000"
+                                Text="{Binding LossLimitText}"
+                                Unit="{Binding Currency}" />
+                        </Grid>
+                        <helix:HelixCard Margin="0,14,0,0" Padding="16,0" IsElevated="True">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="60">
+                                <VerticalStackLayout Padding="0,10" Spacing="0" VerticalOptions="Center">
+                                    <Label Style="{StaticResource Hx.Strong}" Text="{l:Tr Inv_UsNiit}" />
+                                    <Label Style="{StaticResource Hx.Caption}" Text="{l:Tr Inv_UsNiitHint}" />
+                                </VerticalStackLayout>
+                                <helix:HelixSwitch Grid.Column="1" IsToggled="{Binding Niit}" VerticalOptions="Center" />
+                            </Grid>
+                        </helix:HelixCard>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <VerticalStackLayout Grid.Row="2" Padding="20,8,20,16" Spacing="10">
+                <helix:HelixAlert IsVisible="{Binding HasError}" Severity="Danger" Text="{Binding ErrorMessage}" />
+                <helix:HelixButton Accent="{StaticResource InvestmentsAccent}" Command="{Binding SaveCommand}" IsFullWidth="True" Size="Lg" Text="{l:Tr Common_Save}" />
+            </VerticalStackLayout>
+        </Grid>
+    </c:HelixScreen>
 </ContentPage>

@@ -1,7 +1,9 @@
+using Helix.Maui;
 using Microsoft.Extensions.Logging;
 using Plugin.LocalNotification;
 using Poches.Core.Data;
 using Poches.Core.Investments;
+using Poches.Localization;
 using Poches.Services;
 using Poches.ViewModels;
 using Poches.Views;
@@ -16,6 +18,12 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseLocalNotification()
+            .UseHelix(theme =>
+            {
+                // Light or dark follows the phone; the brand is Poches' indigo.
+                theme.Mode = HelixThemeMode.System;
+                theme.Brand = Color.FromArgb("#4F46E5");
+            })
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -23,6 +31,7 @@ public static class MauiProgram
             });
 
         ConfigureBorderlessInputs();
+        HelixLanguage.Follow(Localizer.Instance);
 
         builder.Services.AddSingleton(_ => new BudgetStore(Path.Combine(FileSystem.AppDataDirectory, "poches.db3")));
         builder.Services.AddSingleton(Preferences.Default);

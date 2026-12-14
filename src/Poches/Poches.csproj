@@ -81,6 +81,7 @@
 		<PackageReference Include="Plugin.LocalNotification" Version="14.1.2" />
 		<!-- Poches Pro: one-time purchase through the App Store / Google Play. -->
 		<PackageReference Include="Plugin.InAppBilling" Version="10.0.0" />
+		<PackageReference Include="Helix.Maui" Version="0.5.0" />
 	</ItemGroup>
 
 	<!-- Fingerprint / face unlock with the device PIN as fallback (app lock). -->
